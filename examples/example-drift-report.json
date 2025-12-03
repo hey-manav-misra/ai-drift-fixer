@@ -1,0 +1,72 @@
+{
+  "summary": {
+    "total_resources": 31,
+    "total_changed": 2,
+    "total_unmanaged": 0,
+    "total_missing": 0,
+    "total_managed": 31
+  },
+  "managed": [
+    {
+      "id": "EC2ImageBuilderDistributionCrossAccountRole",
+      "type": "aws_iam_role",
+      "human_readable_attributes": {
+        "Name": "EC2ImageBuilderDistributionCrossAccountRole"
+      },
+      "source": {
+        "source": "terraform/environments/data_platform_staging/iam/roles",
+        "namespace": "aws",
+        "internal_name": "ec2_image_builder_crossaccount_role"
+      }
+    },
+    {
+      "id": "GrafanaProdAssumeRole",
+      "type": "aws_iam_role",
+      "human_readable_attributes": {
+        "Name": "GrafanaProdAssumeRole"
+      },
+      "source": {
+        "source": "terraform/environments/data_platform_staging/iam/roles",
+        "namespace": "aws",
+        "internal_name": "grafana_prod_assume_role"
+      }
+    }
+  ],
+  "differences": [
+    {
+      "res": {
+        "id": "EC2ImageBuilderDistributionCrossAccountRole",
+        "type": "aws_iam_role"
+      },
+      "changelog": [
+        {
+          "type": "update",
+          "path": ["managed_policy_arns"],
+          "from": ["arn:aws:iam::aws:policy/Ec2ImageBuilderCrossAccountDistributionAccess"],
+          "to": [],
+          "computed": false
+        }
+      ]
+    },
+    {
+      "res": {
+        "id": "GrafanaProdAssumeRole",
+        "type": "aws_iam_role"
+      },
+      "changelog": [
+        {
+          "type": "update",
+          "path": ["managed_policy_arns"],
+          "from": ["arn:aws:iam::262712861750:policy/GrafanaStagingAthenaAccess"],
+          "to": [],
+          "computed": false
+        }
+      ]
+    }
+  ],
+  "coverage": 100,
+  "provider_name": "AWS",
+  "provider_version": "6.18.0",
+  "scan_duration": 42,
+  "date": "2025-11-12T10:14:39Z"
+}
